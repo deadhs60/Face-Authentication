@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Biometric Scan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-2xl space-y-4 text-center">
+        <h2 class="text-2xl font-bold text-cyan-400">Identity Authentication</h2>
+        
+        <div class="relative rounded-xl overflow-hidden border border-cyan-500/30 shadow-lg shadow-cyan-500/10 bg-black aspect-video flex items-center justify-center">
+            <video id="webcam" autoplay playsinline class="w-full h-full object-cover scale-x-[-1]"></video>
+        </div>
+
+        <button onclick="captureAndLogin()" class="w-full bg-gradient-to-r from-cyan-600 to-blue-600 hover:opacity-90 text-white font-bold py-3 px-4 rounded-xl transition shadow-lg">
+            Verify Biometric ID
+        </button>
+
+        <div id="message" class="text-sm font-semibold min-h-[20px]"></div>
+        <a href="/" class="block text-xs text-slate-500 hover:text-slate-300 transition">← Systems Exit</a>
+    </div>
+
+    <canvas id="captureCanvas" style="display:none;"></canvas>
+
+    <script>
+        const video = document.getElementById('webcam');
+
+        navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => {
+                console.error(err);
+                document.getElementById('message').innerText = "Webcam access required.";
+                document.getElementById('message').className = "text-sm text-red-500";
+            });
+
+        function captureAndLogin() {
+            const canvas = document.getElementById('captureCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = 640;
+            canvas.height = 480;
+            
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg');
+
+            const msgDiv = document.getElementById('message');
+            msgDiv.innerText = "Analyzing secure matrix pointer...";
+            msgDiv.className = "text-sm font-semibold text-cyan-400 animate-pulse";
+
+            fetch('/login_user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ image: dataUrl })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.status === 'success') {
+                    msgDiv.innerText = "Access Granted. Redirecting secure environment...";
+                    msgDiv.className = "text-sm font-semibold text-green-400";
+                    setTimeout(() => { window.location.href = '/dashboard'; }, 1200);
+                } else {
+                    msgDiv.innerText = data.message;
+                    msgDiv.className = "text-sm font-semibold text-red-400";
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Security Portal - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex font-sans selection:bg-emerald-500/30">
+
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between p-5 shrink-0 hidden md:flex">
+        <div class="space-y-8">
+            <div class="flex items-center space-x-3 px-2">
+                <div class="p-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl text-emerald-400">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h2 class="font-bold text-sm tracking-wider text-slate-400 uppercase">Aegis Auth</h2>
+                    <p class="text-xs text-emerald-400 font-mono">v2.4-Active</p>
+                </div>
+            </div>
+
+            <nav class="space-y-1">
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 bg-gradient-to-r from-emerald-600/20 to-transparent border-l-2 border-emerald-500 text-slate-100 font-medium rounded-r-xl transition">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 text-emerald-400"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 rounded-xl transition group">
+                    <i data-lucide="fingerprint" class="w-5 h-5 text-slate-500 group-hover:text-slate-400"></i>
+                    <span>Biometric Nodes</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 rounded-xl transition group">
+                    <i data-lucide="activity" class="w-5 h-5 text-slate-500 group-hover:text-slate-400"></i>
+                    <span>Audit Logs</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 px-4 py-3 text-slate-400 hover:text-slate-200 hover:bg-slate-800/50 rounded-xl transition group">
+                    <i data-lucide="sliders" class="w-5 h-5 text-slate-500 group-hover:text-slate-400"></i>
+                    <span>System Parameters</span>
+                </a>
+            </nav>
+        </div>
+
+        <a href="/logout" class="flex items-center space-x-3 px-4 py-3 text-rose-400 hover:bg-rose-500/10 rounded-xl transition font-medium border border-transparent hover:border-rose-500/20">
+            <i data-lucide="log-out" class="w-5 h-5"></i>
+            <span>Terminate Session</span>
+        </a>
+    </aside>
+
+    <main class="flex-1 flex flex-col min-w-0">
+        
+        <header class="h-20 border-b border-slate-800 px-6 md:px-10 flex items-center justify-between shrink-0 bg-slate-900/40 backdrop-blur-md">
+            <div class="flex items-center space-x-3">
+                <span class="relative flex h-3 w-3">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                </span>
+                <p class="text-xs font-mono tracking-widest text-slate-400 uppercase hidden sm:block">Operational Node Matrix: Secure Connection Established</p>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="text-right hidden sm:block">
+                    <p class="text-sm font-bold text-slate-200">{{ name }}</p>
+                    <p class="text-xs text-slate-500 font-mono">ID: SEC-{{ name[:3].upper() }}-892</p>
+                </div>
+                <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-emerald-600 to-cyan-500 flex items-center justify-center font-extrabold text-slate-900 shadow-lg shadow-emerald-500/10">
+                    {{ name[0].upper() }}
+                </div>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-6 md:p-10 space-y-8">
+            
+            <section class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-8 md:p-10 shadow-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="absolute -top-24 -left-20 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-24 -right-20 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-3 relative z-10">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-xs font-mono font-medium text-emerald-400">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        <span>Identity Lock Verified</span>
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+                        Welcome Back, <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">{{ name }}</span>
+                    </h1>
+                    <p class="text-slate-400 max-w-xl text-sm md:text-base leading-relaxed">
+                        Your biometric verification matrix matched perfectly with the hardware server records. Access privileges have been dynamically provisioned.
+                    </p>
+                </div>
+
+                <div class="shrink-0 flex items-center space-x-3 relative z-10">
+                    <a href="/logout" class="md:hidden w-full text-center bg-rose-500/10 border border-rose-500/20 text-rose-400 px-5 py-3 rounded-xl text-sm font-semibold hover:bg-rose-600 hover:text-white transition">Logout</a>
+                </div>
+            </section>
+
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl shadow-xl flex items-center space-x-5 hover:border-slate-700/80 transition group">
+                    <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 rounded-xl group-hover:bg-emerald-500/20 transition">
+                        <i data-lucide="cpu" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider font-mono">Biometric Engine</p>
+                        <h3 class="text-xl font-bold mt-1 text-slate-200">Local Neural Vector</h3>
+                        <p class="text-xs text-emerald-400 mt-0.5">Optimal Framework</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl shadow-xl flex items-center space-x-5 hover:border-slate-700/80 transition group">
+                    <div class="p-4 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-xl group-hover:bg-cyan-500/20 transition">
+                        <i data-lucide="key-round" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider font-mono">Access Privileges</p>
+                        <h3 class="text-xl font-bold mt-1 text-slate-200">Root / Admin</h3>
+                        <p class="text-xs text-cyan-400 mt-0.5">Full System Access</p>
+                    </div>
+                </div>
+                <div class="bg-slate-900 border border-slate-800/80 p-6 rounded-2xl shadow-xl flex items-center space-x-5 hover:border-slate-700/80 transition group sm:col-span-2 lg:col-span-1">
+                    <div class="p-4 bg-purple-500/10 border border-purple-500/20 text-purple-400 rounded-xl group-hover:bg-purple-500/20 transition">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-medium text-slate-500 uppercase tracking-wider font-mono">Session Expiry</p>
+                        <h3 class="text-xl font-bold mt-1 text-slate-200">Continuous Auth</h3>
+                        <p class="text-xs text-purple-400 mt-0.5">Valid until Explicit Exit</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+                <div class="p-6 border-b border-slate-800 flex items-center justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-200">Authentication Ledger Logs</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Real-time audit trailing logs for user environment</p>
+                    </div>
+                    <button class="p-2 bg-slate-950 border border-slate-800 rounded-xl text-slate-400 hover:text-slate-200 transition">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-950/60 font-mono text-slate-500 text-xs border-b border-slate-800 uppercase">
+                                <th class="p-4 pl-6">Event Parameter</th>
+                                <th class="p-4">Verification Method</th>
+                                <th class="p-4">Timestamp Matrix</th>
+                                <th class="p-4 pr-6 text-right">Status Code</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/50 text-slate-300">
+                            <tr class="hover:bg-slate-800/20 transition">
+                                <td class="p-4 pl-6 font-semibold flex items-center space-x-3">
+                                    <div class="h-2 w-2 rounded-full bg-emerald-500"></div>
+                                    <span>Session Handshake Initialized</span>
+                                </td>
+                                <td class="p-4 font-mono text-xs text-slate-400">OpenCV Face-ROI Mapping</td>
+                                <td class="p-4 text-slate-400 font-mono text-xs">Just Now</td>
+                                <td class="p-4 pr-6 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">SUCCESS_200</span></td>
+                            </tr>
+                            <tr class="hover:bg-slate-800/20 transition">
+                                <td class="p-4 pl-6 font-semibold flex items-center space-x-3">
+                                    <div class="h-2 w-2 rounded-full bg-slate-600"></div>
+                                    <span>Canvas Pipeline Connection</span>
+                                </td>
+                                <td class="p-4 font-mono text-xs text-slate-400">HTML5 Stream Bridge</td>
+                                <td class="p-4 text-slate-400 font-mono text-xs">2 Mins Ago</td>
+                                <td class="p-4 pr-6 text-right"><span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-800 text-slate-400">STREAM_OPEN</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

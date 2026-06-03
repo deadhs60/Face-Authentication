@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Enroll Biometrics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-800 p-6 rounded-2xl shadow-2xl space-y-4 text-center">
+        <h2 class="text-2xl font-bold text-blue-400">Identity Enrollment</h2>
+        
+        <div class="relative rounded-xl overflow-hidden border border-blue-500/30 shadow-lg shadow-blue-500/10 bg-black aspect-video flex items-center justify-center">
+            <video id="webcam" autoplay playsinline class="w-full h-full object-cover scale-x-[-1]"></video>
+        </div>
+
+        <div class="space-y-3">
+            <input type="text" id="username" placeholder="Enter full name" class="w-full bg-slate-950 border border-slate-800 text-white px-4 py-3 rounded-xl focus:outline-none focus:border-blue-500 transition text-center">
+            <button onclick="captureAndRegister()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-xl transition shadow-md">
+                Map Neural Matrix
+            </button>
+        </div>
+
+        <div id="message" class="text-sm font-semibold min-h-[20px]"></div>
+        <a href="/" class="block text-xs text-slate-500 hover:text-slate-300 transition">← Absolute Abort</a>
+    </div>
+
+    <canvas id="captureCanvas" style="display:none;"></canvas>
+
+    <script>
+        const video = document.getElementById('webcam');
+
+        // Request webcam access through the browser instantly
+        navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 } })
+            .then(stream => { video.srcObject = stream; })
+            .catch(err => {
+                console.error("Camera error: ", err);
+                document.getElementById('message').innerText = "Camera Access Denied by Browser.";
+                document.getElementById('message').className = "text-sm text-red-500";
+            });
+
+        function captureAndRegister() {
+            const username = document.getElementById('username').value;
+            if(!username) return alert("Identity parameter missing: Enter a name.");
+            
+            const canvas = document.getElementById('captureCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = 640;
+            canvas.height = 480;
+            
+            // Draw frame from live video element natively
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+            const dataUrl = canvas.toDataURL('image/jpeg');
+
+            const msgDiv = document.getElementById('message');
+            msgDiv.innerText = "Processing secure matrix...";
+            msgDiv.className = "text-sm font-semibold text-yellow-400";
+
+            fetch('/register_user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, image: dataUrl })
+            })
+            .then(res => res.json())
+            .then(data => {
+                msgDiv.innerText = data.message;
+                msgDiv.className = data.status === 'success' ? 'text-sm font-semibold text-green-400' : 'text-sm font-semibold text-red-400';
+                if(data.status === 'success') document.getElementById('username').value = '';
+            });
+        }
+    </script>
+</body>
+</html>

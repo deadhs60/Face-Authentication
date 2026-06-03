@@ -1,0 +1,13 @@
+Follow the below step to use this application
+    - Download the zip file in your local workstation and unzip it
+    - Open this project in Visual Studio Code
+    - Setup and activate virtual environment using below command
+        1. python -m venv .venv
+        2. .\.venv\Scripts\Activate.ps1
+
+    - Install require library using below commands:
+        1. pip install https://github.com/z-mahmud22/Dlib_Windows_Python3.x/raw/main/dlib-19.24.1-cp311-cp311-win_amd64.whl
+        2. pip install -r requirements.txt
+
+    - Run your app using below command
+        1. python app.py
